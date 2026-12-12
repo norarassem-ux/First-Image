@@ -1,0 +1,296 @@
+/* =========================================================
+   PART 1 - DESKTOP LAYOUT (Template 1)  -> above 900px
+      ========================================================= */
+
+* {
+  box-sizing: border-box;   /* padding never makes boxes wider */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #2b3240;
+  background: #ffffff;
+  line-height: 1.5;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; }    /* images can never overflow */
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: #f1f2f5;
+}
+
+.logo {
+  background: #2f6fe4;
+  color: #fff;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-links a {
+  display: block;
+  background: #dfe1e6;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+.nav-links a:hover { background: #cfd3db; }
+
+.search {
+  margin-left: auto;        /* pushes search + theme to the right */
+  width: 300px;
+  padding: 8px 12px;
+  border: 1px solid #c4c8d0;
+  border-radius: 6px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.theme-btn {
+  background: #2f6fe4;
+  color: #fff;
+  border: none;
+  padding: 9px 22px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ---------- Page: main + sidebar side by side ---------- */
+.page {
+  display: flex;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: #e3ebf8;
+  text-align: center;
+  padding: 60px 40px;
+  border-radius: 8px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.hero p { margin-bottom: 22px; }
+
+.btn {
+  display: inline-block;
+  background: #2f6fe4;
+  color: #fff;
+  font-weight: bold;
+  padding: 12px 28px;
+  border-radius: 6px;
+}
+
+/* ---------- Three features side by side ---------- */
+.features {
+  display: flex;
+  gap: 16px;
+}
+
+.feature {
+  flex: 1;
+  background: #dfe1e6;
+  text-align: center;
+  padding: 30px 20px;
+  border-radius: 8px;
+}
+
+/* ---------- Community ---------- */
+.community {
+  background: #2f6fe4;
+  color: #fff;
+  text-align: center;
+  padding: 40px;
+  border-radius: 8px;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: #f1f2f5;
+  padding: 20px;
+  border-radius: 8px;
+  align-self: flex-start;
+}
+
+.sidebar h3 { margin-bottom: 12px; }
+
+.side-links li { margin-bottom: 10px; }
+
+.side-links a {
+  display: block;
+  background: #dfe1e6;
+  text-align: center;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: #2b3240;
+  color: #fff;
+  padding: 40px 24px 20px;
+}
+
+.footer-cols {
+  display: flex;
+  justify-content: space-around;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto 24px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-col a { color: #c4c8d0; }
+.footer-col a:hover { color: #fff; }
+
+.copy {
+  text-align: center;
+  color: #9aa1ad;
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   PART 2 - RESPONSIVE 
+   Rule I picked: ONLY max-width, used the same way everywhere.
+   Order matters: the bigger breakpoint comes first,
+   so the 425px rules win on phones.
+   ========================================================= */
+
+
+/* ---------- MEDIUM: 900px and below ---------- */
+@media (max-width: 900px) {
+
+  /* 1. Header items wrap onto a second line instead of squeezing */
+  .header {
+    flex-wrap: wrap;
+  }
+
+  /* 2. Search field narrower */
+  .search {
+    margin-left: 0;
+    flex: 1 1 60%;       /* too wide for line 1, so it drops to line 2 next to Theme */
+    width: auto;
+    max-width: 100%;
+  }
+
+  /* 3. Sidebar goes UNDER the main content = one column */
+  .page {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;         /* no more fixed 280px */
+    align-self: stretch;
+  }
+
+  /* 4. Three features stack one under the other */
+  .features {
+    flex-direction: column;
+  }
+}
+
+
+/* ---------- MOBILE: 425px and below ---------- */
+@media (max-width: 425px) {
+
+  /* 1. Header becomes one column */
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+  }
+
+  .logo {
+    align-self: flex-start;
+  }
+
+  /* 2. Nav links = simple vertical list */
+  .nav-links {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nav-links a {
+    text-align: center;
+  }
+
+  .search {
+    width: 100%;
+    flex: none;
+  }
+
+  /* 3. Smaller hero heading and less section padding */
+  .page {
+    padding: 0 12px;
+    margin: 12px auto;
+  }
+
+  .hero {
+    padding: 30px 16px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .feature,
+  .community,
+  .sidebar {
+    padding: 20px 16px;
+  }
+
+  /* 4. Learn more button full width */
+  .btn {
+    display: block;
+    width: 100%;
+  }
+
+  /* 5. Footer link columns stacked */
+  .footer-cols {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .footer-col {
+    align-items: center;
+  }
+}

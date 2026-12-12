@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- IMPORTANT: without this line, media queries do not work on real phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Django Homepage - Responsive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <a href="#" class="logo">Logo</a>
+
+    <nav class="nav">
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Docs</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Forum</a></li>
+      </ul>
+    </nav>
+
+    <input type="search" class="search" placeholder="Search">
+    <button class="theme-btn">Theme</button>
+  </header>
+
+  <!-- ========== PAGE: main content + sidebar ========== -->
+  <div class="page">
+
+    <main class="main">
+
+      <!-- HERO -->
+      <section class="hero">
+        <h1>Meet Django</h1>
+        <p>The web framework for perfectionists with deadlines.</p>
+        <a href="#" class="btn">Learn more</a>
+      </section>
+
+      <!-- THREE FEATURES -->
+      <section class="features">
+        <div class="feature">
+          <h3>Feature 1</h3>
+          <p>Ridiculously fast.</p>
+        </div>
+        <div class="feature">
+          <h3>Feature 2</h3>
+          <p>Reassuringly secure.</p>
+        </div>
+        <div class="feature">
+          <h3>Feature 3</h3>
+          <p>Exceedingly scalable.</p>
+        </div>
+      </section>
+
+      <!-- COMMUNITY -->
+      <section class="community">
+        <h2>Join the Community</h2>
+        <p>Thousands of developers build with Django every day.</p>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h3>Links</h3>
+      <ul class="side-links">
+        <li><a href="#">Links</a></li>
+        <li><a href="#">Links</a></li>
+        <li><a href="#">Links</a></li>
+        <li><a href="#">Links</a></li>
+        <li><a href="#">Links</a></li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="#">Tutorial</a>
+        <a href="#">Docs</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <a href="#">Forum</a>
+        <a href="#">Events</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="#">Team</a>
+        <a href="#">Contact</a>
+        <a href="#">License</a>
+      </div>
+    </div>
+    <p class="copy">&copy; 2026 Django Homepage</p>
+  </footer>
+
+</body>
+</html>
